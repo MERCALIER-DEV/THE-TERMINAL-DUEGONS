@@ -16,6 +16,13 @@
 
       no_tomar_anillo,
 
+      //ramificaciones al no tomar el anillo
+
+      frente_guardia,
+      defenderse_guardia,
+      esperar_guardia,
+      def_cont_guardia,
+      equilibrio_guardia,
 
       salir,
    };
@@ -73,11 +80,11 @@ bool sit1_4(){
 
     if (estado_actual == estadosit1_4::no_tomar_anillo) {
         std::vector<std::string> opcines = {
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
+            "irse de frente al guardia",
+            "defenderte hasta que el guardia se canse",
+            "esperar que se acerque un poco",
+            "defenderte y contraatacar",
+            "hacer un equilibrio entre ataque, defensa y contraataque",
         };
         int seleccion = 0;
 
@@ -85,15 +92,15 @@ bool sit1_4(){
             paragraph("decides no tomar el anillo y continuar por el pasillo, despues de un rato encuentras una puerta que te lleva a una sala vigilada por un guardia el guardia te ve como una amenaza y se dirige hacia ti, que vas hacer?"),
         }, [&] {
             if (seleccion == 0) {
-                estado_actual = estadosit1_4::vivo;
+                estado_actual = estadosit1_4::frente_guardia;
             } else if (seleccion == 1) {
-                estado_actual = estadosit1_4::no_tomar_anillo;
+                estado_actual = estadosit1_4::defenderse_guardia;
             } else if (seleccion == 2) {
-                estado_actual = estadosit1_4::no_tomar_anillo;
+                estado_actual = estadosit1_4::esperar_guardia;
             } else if (seleccion == 3) {
-                estado_actual = estadosit1_4::no_tomar_anillo;
+                estado_actual = estadosit1_4::def_cont_guardia;
             } else if (seleccion == 4) {
-                estado_actual = estadosit1_4::no_tomar_anillo;
+                estado_actual = estadosit1_4::equilibrio_guardia;
             }
             screen.ExitLoopClosure()();
         }));
