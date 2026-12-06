@@ -68,6 +68,11 @@
       def_guardia,
       huir_guardia,
 
+    //ramificaciones de defenderse de su proximo ataque
+
+      def_escudo,
+      tomar_distancia,
+
 
       salir,
    };
@@ -191,7 +196,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     //al lanzar la espada
@@ -207,11 +212,11 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     /* ***************************************************************************************************************************************************
-    ramificaciones al defenderte del guardia*************************************************************************************************************************************************** */
+    ramificaciones al defenderse del guardia*************************************************************************************************************************************************** */
 
     if (estado_actual == estadosit1_4::defenderse_guardia) {
         std::vector<std::string> opcines = {
@@ -248,7 +253,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     //al lanzar la espada
@@ -264,7 +269,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     /* ****************************************************************************************************** 
@@ -308,7 +313,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     //al defenderte y contraatacar
@@ -324,7 +329,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     // al escapar
@@ -340,7 +345,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     /* *******************************************************************************************************
@@ -402,7 +407,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     //al retroseder
@@ -418,7 +423,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     /* **-**-**-**-*-**-**-**-**-**-**-**-**-**-**-**-**-**-**-**-**-**-**-**-**-**-*-**-**-**-**-**-*-**-**-**-**-*-**-*-**-
@@ -458,7 +463,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     //al flaquear
@@ -474,13 +479,13 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     /* ******************************************************************************************************************
     ramificaciones la mantener un equilibrio entre ataque, defensa y contraataque ************************************ */
 
-    if (estado_actual == estadosit1_4::cont) {
+    if (estado_actual == estadosit1_4::equilibrio_guardia) {
         std::vector<std::string> opcines = {
             "esperar en tu pocision",
             "defederte de su proximo ataque",
@@ -508,7 +513,7 @@ bool sit1_4(){
     /* ********************************************************************************************************************
     ramificaciones al esperar en tu pocision****************************************************************************************************/
 
-    if (estado_actual == estadosit1_4::cont) {
+    if (estado_actual == estadosit1_4::esperar_posicion) {
         std::vector<std::string> opcines = {
             "atacar de frente",
             "defenderte de su proximo ataque",
@@ -517,7 +522,7 @@ bool sit1_4(){
         int seleccion = 0;
 
         screen.Loop(crear_dialogo(opcines, seleccion, {
-            paragraph("el guardia se acercado a ti, ahora que vas hacer"),
+            paragraph("el guardia se a acercado a ti, ahora que vas hacer"),
         }, [&] {
             if (seleccion == 0) {
                 estado_actual = estadosit1_4::atk_guardia;
@@ -545,7 +550,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     //al defenderse guardia
@@ -561,7 +566,7 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
     // al huir del guardia
@@ -577,8 +582,105 @@ bool sit1_4(){
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_4::salir) return 0;
+        if (estado_actual == estadosit1_4::salir) return false;
     }
 
-   return true; 
+    /* ******************************************************************************************************************
+    ramificaciones de defenderse de su proximo ataque *************************************************/
+
+    if (estado_actual == estadosit1_4::def_prox_ataque) {
+        std::vector<std::string> opcines = {
+            "usar tu escudo",
+            "tomar distancia",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("te pones muy alerta en tu pocision preparado para defenderte el guardia se acerca a ti, ahora que vas hacer"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_4::def_escudo;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit1_4::tomar_distancia;
+            } 
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* ************************************************************************************************************
+    ramificaciones de muerte al defenderse de su proximo ataque *************************************************/
+
+    
+    // al usar tu escudo
+    if (estado_actual == estadosit1_4::def_escudo) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("pones tu escudo para defenderte pero el guardia es tan fuerte que rompe tu escudo y te apunala en el pecho y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_4::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_4::salir) return false;
+    }
+
+    //al tomar distancia
+    if (estado_actual == estadosit1_4::tomar_distancia) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("tomas distancia pero no fue la sufiente y el guardia te apunala en la cabesa y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_4::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_4::salir) return false;
+    }
+
+    /* **********************************************************************************************************************************
+    ramificaciones al contraatacar inmediatamente************************************************************************************************************************************* */
+
+     if (estado_actual == estadosit1_4::cont_ataque) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("realizas un contraataque exitoso contra el guardia pero el hiso en contraataque a tu contraataque y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_4::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_4::salir) return false;
+    }
+
+    /* *****************************************************************************************************
+    ramificaciones de atacar directamente *****************************************************************/
+
+     if (estado_actual == estadosit1_4::atk_directo) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atacas de frente sin plan claro de ataque el guardia te ve como un blanco facil simplemente se mueve un poco su lanza y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_4::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_4::salir) return false;
+    }
+
+
+
+
+   return false; 
 }
