@@ -20,8 +20,21 @@ enum class estadosit1_5{
 
    // ramificaciones al atacar al guardia
 
+   def_guardia,
+   contr_guardia,
 
+   // ramificaciones de defenderse del guardia
+
+   atk_def_guardia,
+   def_def_guardia,
+
+   // ramificaciones al huir del guardia
+
+   puerta_huid,
+   llorar_huid,
+   valor_huid,
       
+   //
 
 
    salir,
@@ -81,7 +94,163 @@ bool sit1_5(){
     /* ******************************************************************************************************
     ramificaciones al atacar al guardia ***************************************************************************************************************/
 
-    
+    if (estado_actual == estadosit1_5::atk_guardia) {
+        std::vector<std::string> opcines = {
+            "defenderte del guardia",
+            "realizar un contraataque",
+        };
+        int seleccion = 0;
 
-   return true; 
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atacas al guardia y el se defiende de forma exelente pero notas que le costo algo de esfuerzo, el preciso instante al atacarlo sientes una fuerza que te que no sabias que tenias, el guardia te dirije para ataque, que vas hacer?") 
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_5::def_guardia;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit1_5::contr_guardia;
+            }
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* ******************************************************************************************************
+    ramificaciones de muerte realizar contraataque ***************************************************************************************************************/
+
+    if (estado_actual == estadosit1_5::contr_guardia) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("realizar un contraataque pero el gurdia el guardia se defiende rapidamente y te ataca demaciado rapido y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_5::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_5::salir) return false;
+    }
+
+      /* ******************************************************************************************************
+      ramificaciones al defenderse del guardia ***************************************************************************************************************/
+
+      if (estado_actual == estadosit1_5::def_guardia) {
+        std::vector<std::string> opcines = {
+            "atacar al guardia",
+            "defenderse del guardia",
+            "realizar un contraataque",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("te defiendes del guardia el mismo retrocede un poco, el mismo instante no sentisre la fuerza del guardia en tu brazo y el anillo empieza a brillar, el guardia se prepara para atacarte, que vas hacer?") 
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_5::atk_def_guardia;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit1_5::def_def_guardia;
+            } else if (seleccion == 2) {
+                estado_actual = estadosit1_5::vivo;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_5::vivo) return true;
+    }
+
+    /* ******************************************************************************************************
+    ramificaciones de muerte de def guardia ***************************************************************************************************************/
+
+    // al atacar
+    if (estado_actual == estadosit1_5::atk_def_guardia) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("realizas un ataque al guardia pero el mismo se realiza un contraataque muy rapido y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_5::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_5::salir) return false;
+    }
+
+    // al defenderse
+    if (estado_actual == estadosit1_5::def_def_guardia) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("te defiendes del guardia, en el mismo instante el anillo empieza a brillar hasta explotar con una fuerza descumunal y ambos salen volando, y quedan estampados en la pared muriendo los 2 en el acto."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_5::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_5::salir) return false;
+    }
+
+    /* ***************************************************************************************************************** 
+    ramificaciones al huir del guardia ***************************************************************************************************************/
+
+     if (estado_actual == estadosit1_5::huid_guardia) {
+        std::vector<std::string> opcines = {
+            "retroceder y abrir la puerta a patadas",
+            "ponerse a llorar y rendirse",
+            "tomar valor y atacar al guardia",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("vas a huir del guardia pero, que vas hacer?") 
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_5::puerta_huid;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit1_5::llorar_huid;
+            } else if (seleccion == 2) {
+                estado_actual = estadosit1_5::valor_huid;
+            }
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* ***************************************************************************************************************** 
+    ramificaciones de muerte al huir del guardia ***************************************************************************************************************/
+
+      // al abrir la puerta a patadas
+      if (estado_actual == estadosit1_5::puerta_huid) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("realizas un ataque al guardia pero el mismo se realiza un contraataque muy rapido y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_5::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_5::salir) return false;
+    }
+
+      // al ponerse a llorar y rendirse
+      if (estado_actual == estadosit1_5::llorar_huid) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("te pones a llorar y el guardia te apuñala por la espalda y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_5::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_5::salir) return false;
+    }
+
+   return false; 
 }

@@ -20,7 +20,6 @@ int main(){
         if(jugar_nivel1())
         {
             
-
         }else
         {
             return 0;
