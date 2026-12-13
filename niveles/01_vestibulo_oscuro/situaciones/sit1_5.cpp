@@ -27,6 +27,7 @@ enum class estadosit1_5{
 
    atk_def_guardia,
    def_def_guardia,
+   contr_def_guardia,
 
    // ramificaciones al huir del guardia
 
@@ -153,12 +154,33 @@ bool sit1_5(){
             } else if (seleccion == 1) {
                 estado_actual = estadosit1_5::def_def_guardia;
             } else if (seleccion == 2) {
-                estado_actual = estadosit1_5::vivo;
+                estado_actual = estadosit1_5::contr_def_guardia;
             }
             screen.ExitLoopClosure()();
         }));
-        if (estado_actual == estadosit1_5::vivo) return true;
+        
     }
+
+    /* ***************************************************************************************************************
+    ramificacion pre-victoria ***************************************************************************************** */
+
+    
+      if (estado_actual == estadosit1_5::contr_def_guardia) {
+        std::vector<std::string> opcines = {
+            "descansar",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("realizas un contraataque exitoso contra el guardia y lo derrotas a pesar de que se defendio de tu contraataque murio igualmente, el mismo con su ultimo aliento dice: Gracias... por... liberarme... salvanos a todos... y el guardia muere, el anillo deja de brillar y se apaga ves que sale humo negro del guardia justo despues tu brazo se entumese fuertemente, que vas hacer?") 
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit1_5::vivo;
+            } 
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit1_5::vivo) return true;
+      }
 
     /* ******************************************************************************************************
     ramificaciones de muerte de def guardia ***************************************************************************************************************/

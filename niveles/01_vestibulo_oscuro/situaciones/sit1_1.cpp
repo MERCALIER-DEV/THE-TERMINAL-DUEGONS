@@ -104,8 +104,8 @@ bool sit1_1(){
            screen0.ExitLoopClosure()();
        }));
 
-       if (estado_actual == estadosit1_1::salir)
-           return false;
+       if (estado_actual == estadosit1_1::salir) return false;
+       
    // si eligio 1 se ejecuta esta rama
    } else if (estado_actual == estadosit1_1::muerto2) {
        auto screen1 = ScreenInteractive::Fullscreen();

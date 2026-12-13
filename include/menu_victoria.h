@@ -7,7 +7,8 @@
 #include "num_vercion.h"
 #include "cajas_dialogo.h"
 #include "cabesera.h"
-    void menu_victoria(){
+
+    inline void menu_victoria_1(){
 
         auto screen = ScreenInteractive::Fullscreen();
 
@@ -18,7 +19,7 @@
     std::vector<std::string> opcines = {
         "Continuar con tu aventura",
     };
-    
+
     int seleccion = 0;
     MenuOption menu_options;
     menu_options.on_enter = [&] {
