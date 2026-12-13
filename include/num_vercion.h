@@ -1,4 +1,4 @@
 #pragma once
 #include <string>
 
-inline const std::string num_vercion = "prototipo 0.8";
+inline const std::string num_vercion = "prototipo 0.9";

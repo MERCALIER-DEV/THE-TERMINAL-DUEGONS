@@ -3,6 +3,7 @@
 #include "nivel3.h"
 #include "nivel4.h"
 #include "nivel5.h"
+#include "menu_victoria.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -19,13 +20,14 @@ int main(){
 
         if(jugar_nivel1())
         {
-            
+            menu_victoria();
+
         }else
         {
             return 0;
         }
-    }
-/*
+    
+
         if(jugar_nivel2())
         {
 
@@ -33,7 +35,8 @@ int main(){
         {
             return 0;
         }
-
+    }
+/*
         if(jugar_nivel3())
         {
 
@@ -60,5 +63,5 @@ int main(){
 
     */
     
-return 0;
+    return 0;
 }

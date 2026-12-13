@@ -21,6 +21,7 @@ add_executable(THE_TERMINAL_DUEGONS
     src/Main.cpp
     ${FUENTES_NIVEL}
     include/cajas_dialogo.h
+    include/menu_victoria.h
 )
 
 # 3. Detectar e incluir automáticamente TODAS las subcarpetas que tengan archivos .h
