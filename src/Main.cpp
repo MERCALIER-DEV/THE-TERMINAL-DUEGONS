@@ -62,6 +62,11 @@ int main(){
         }
 
     */
+
+    /* el resto de bucle while esta comentado 
+    debido a que solo se esta probando el primer
+    nivel y empesando el segundo se hira descomentando
+    a medida que se avanza en el desarrollo */
     
     return 0;
 }

@@ -121,8 +121,7 @@ bool sit1_1(){
            screen1.ExitLoopClosure()();
        }));
 
-       if (estado_actual == estadosit1_1::salir)
-           return false;
+       if (estado_actual == estadosit1_1::salir) return false;
    }
 
    return false;
