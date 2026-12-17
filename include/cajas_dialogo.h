@@ -35,7 +35,7 @@ public:
             if (state.focused) {
                 return text("> [" + state.label + "]") | bold | color(Color::White);
             }
-            return text("   " + state.label);
+            return text("  " + state.label + "  ");
         };
 
         return Menu(&opciones_, &seleccion, options);
