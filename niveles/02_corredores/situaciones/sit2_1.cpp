@@ -42,7 +42,26 @@ enum class estadosit2_1{
     ir_explo_puerta,
     ir_explo_pasillo,
 
+    //ramificaciones al explorar primeramente sin tomar nada del guardia
 
+    explor_puerta,
+    explor_1erpasillo,
+    explor_2dopasillo,
+
+    //ramificaciones de explorar el sugundo pasillo
+
+    pas2do_atk_mago, //deberia ser 2dopas_... pero el enum class se comporta raro si el primer caracter es un numero
+    pas2do_def_mago,
+
+    // ramificaciones de atacar mago
+
+    atk_mag_estocada,
+    atk_mag_corte,
+
+    // ramificaciones al defenderte del mago
+
+    def_mag_escudo,
+    def_mag_retro,
 
     salir,
 };
@@ -120,7 +139,7 @@ bool sit2_1(){
         int seleccion = 0;
 
         screen.Loop(crear_dialogo(opcines, seleccion, {
-            paragraph("tomas la alavarda del guardia, un arma un poco pesada para tu gusto, decides ir por 2do pasillo, te encuentras con un mago de fuego a una distancia que no te permite atacar, el mago prepara y lanza una bola de fuego rapidamente, te quema vivo esa bola de fuego y mueres."),
+            paragraph("decides no tomar nada y seguir tu camino en este sitio, pero justo antes de empezar a moverte aparece un mago de fuego por uno de los pasillo que parecia esperarte, el mismo te lanza una bola de fuego que te quema a ti y los restos del guardia, y mueres"),
         }, [&] {
             if (seleccion == 0) {
                 estado_actual = estadosit2_1::salir;
@@ -279,7 +298,8 @@ bool sit2_1(){
     ramificaciones de muerte de explorar sala *********************************************************** */
 
     //al ir por la puerta
-    if (estado_actual == estadosit2_1::ir_tomar_alavarda) {
+    if (estado_actual == estadosit2_1::ir_explo_puerta){
+     
         std::vector<std::string> opcines = {"Salir"};
         int seleccion = 0;
 
@@ -310,7 +330,186 @@ bool sit2_1(){
         if (estado_actual == estadosit2_1::salir) return false;
     }
 
+    /* ******************************************************************************** 
+    ******************************************************************************************
+    ramificaciones de explorara sala ********************************************************/
+
+    if (estado_actual == estadosit2_1::explorar) {
+        std::vector<std::string> opcines = {
+            "ir por la puerta",
+            "ir por el 2do pasillo",
+            "ir por 1er pasillo",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("decides no tomar nada del guardia y te encaminas a explorar a tu alrededor, encuentras varios caminos que puedes tomar, que vas a hacer?"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::explor_puerta;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_1::explor_2dopasillo;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_1::explor_1erpasillo;
+            } 
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* *************************************************************************************
+    ramificaciones de muerte la explorar sala **********************************************/
+
+     if (estado_actual == estadosit2_1::explor_puerta) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("decides explorar la puerta de una ves sin tomar nada del guardia, detras de puerta hay un largo pasillo que recorres, derrepente caes en una trampa de puas de la cual no puedes salir, en tu agonia en la trampa ven un ente flotando parece un fantasma pero muy oscuro que te dice: ESTARAS ATRAPADO POR SIEMPRE AQUI, NO VAS A PODER SALIR DE AQUI NO IMPORTA LO QUE HAGAS. y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+
+    /* ****************************************************************************************************************
+    ramificaciones de al explorar 2dopasillo***************************************************************************************************** */
+
+    if (estado_actual == estadosit2_1::explor_2dopasillo) {
+        std::vector<std::string> opcines = {
+            "atacar al mago esqueleto",
+            "defenderte de cualquier cosa que haga",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("decides ir por el segundo pasillo de la sala en tu camino encuentras un mago de fuegos que se percata rapidamente de tu presencia, que vas hacer?"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::pas2do_atk_mago;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_1::pas2do_def_mago;
+            } 
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* **************************************************************************************************
+    ramificaciones la atacar el mago ***************************************************************** */
+
+    if (estado_actual == estadosit2_1::pas2do_atk_mago) {
+        std::vector<std::string> opcines = {
+            "lanzar una estocada",
+            "hacer un corte limpio",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("el mago ya esta preparando su bola de fuego de que forma lo vas a atacar."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::atk_mag_estocada;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_1::atk_mag_corte;
+            } 
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* ************************************************************************************************************ 
+    ramifcaciones de muerte al atacar al mago ********************************************************************/
+
+    //al hacer corte
+    if(estado_actual == estadosit2_1::atk_mag_corte) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("En lo que realizas un corte limpio el mago lo esquiva rapidamente y te lanza sin darte oportunidad a reaccionar su bola de fuego la cual te quema vivo y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
     
+    //al hacer corte
+    if(estado_actual == estadosit2_1::atk_mag_estocada) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("En lo que realizas la estocada el mago lo esquiva rapidamente y te lanza sin darte oportunidad a reaccionar su bola de fuego la cual te quema vivo y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+
+    /* ******************************************************************************************************************** 
+    ramificaciones de defendete contra el mago ************************************************************************* */
+
+    if (estado_actual == estadosit2_1::pas2do_def_mago) {
+        std::vector<std::string> opcines = {
+            "poner tu escudo en frente",
+            "retroseder rapidamente",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("el mago ya esta preparando su bola de fuego de que forma te vas a defenderte."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::def_mag_escudo;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_1::def_mag_retro;
+            } 
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* ************************************************************************************************************** 
+    Ramificaciones de muerte al defenderte del mago ************************************************************** */
+
+    
+    //al usar escudo
+    if(estado_actual == estadosit2_1::def_mag_escudo) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("pones tu escudo por delante firmemente el mago laza su bola de fuego y calsina tu escudo y a ti como si nada y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+    
+    //al retroceder
+    if(estado_actual == estadosit2_1::def_mag_retro) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("das un gran salto hacia atras tomas gran distancia del mago pero igualmente te imapcata su bola de fuego y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
 
 
  return false;
