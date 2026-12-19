@@ -34,6 +34,13 @@ enum class estadosit2_1{
 
     //ramificaciones al tomar la alvarda de primero
 
+    alvar_explorar,
+    alvar_1erpasillo,
+
+    //ramificaciones al explorar sala despues de tomar alavadar
+
+    ir_explo_puerta,
+    ir_explo_pasillo,
 
 
 
@@ -104,6 +111,25 @@ bool sit2_1(){
         }));
     }
 
+    /* *****************************************************************************************************************
+    ramificaciones de muerte al inspeccionar el guardia ************************************************************* */
+
+    //al tomar nada
+    if (estado_actual == estadosit2_1::tomar_nada) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("tomas la alavarda del guardia, un arma un poco pesada para tu gusto, decides ir por 2do pasillo, te encuentras con un mago de fuego a una distancia que no te permite atacar, el mago prepara y lanza una bola de fuego rapidamente, te quema vivo esa bola de fuego y mueres."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+  
     /* ******************************************************************************************************************
     ramificaciones al tomar armadura ************************************************************************************ */
 
@@ -199,15 +225,92 @@ bool sit2_1(){
             paragraph("tomas su alavarda rapidamente, es un arma un poco pesada pero se equipa facilmente ahora decide que vas a hacer?"),
         }, [&] {
             if (seleccion == 0) {
-                estado_actual = estadosit2_1::ir_puerta;
+                estado_actual = estadosit2_1::alvar_explorar;
             } else if (seleccion == 1) {
-                estado_actual = estadosit2_1::ir_tomar_alavarda;
+                estado_actual = estadosit2_1::alvar_1erpasillo;
             } 
             screen.ExitLoopClosure()();
         }));
     }
 
+    /* *************************************************************************************************************************
+    ramificaciones de muerte de tomar alvadarda *******************************************************************************/
+ 
+    // al ir por el 1er pasillo visto
+    if (estado_actual == estadosit2_1::alvar_1erpasillo) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
 
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("recorres rapidamente el primer pasillo que ves pero derrepente te encuemtras con un mago de fuego que te dispara una bola de fuego y mueres."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+
+    /* **********************************************************************************************************************
+    ramificaciones depues de tomar alavarda ************************************************************************************************/
+
+    if (estado_actual == estadosit2_1::alvar_explorar) {
+        std::vector<std::string> opcines = {
+            "ir por la puerta",
+            "ir por el otro pasillo nuevo",
+            
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("decides explorar mas la sala ademas del pasillo que viste encuentras otro pasillo y una puerta, que vas hacer?"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::ir_explo_puerta;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_1::ir_explo_pasillo;
+            } 
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* *****************************************************************************************************
+    ramificaciones de muerte de explorar sala *********************************************************** */
+
+    //al ir por la puerta
+    if (estado_actual == estadosit2_1::ir_tomar_alavarda) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("vas por la puerta descubierta en tu exploracion, lleva a un pasillo largo depues de recorrerlo un rato caes en una trampa de puas de cual no puedes salir y mueres."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+  
+    //al ir por el segunodo pasillo
+    if (estado_actual == estadosit2_1::ir_2dopasillo) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("decides recorrer el segundo pasillo que viste ignorando el primer pasillo que viste este es algo largo pero aunque ves una trampa la pisas igualemte, no te dio tiempo de deternerte, la misma ocaciona uan avalancha de rocas y mueres."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+
+    
 
 
  return false;
