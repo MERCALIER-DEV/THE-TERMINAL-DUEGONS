@@ -63,6 +63,14 @@ enum class estadosit2_1{
     def_mag_escudo,
     def_mag_retro,
 
+    //ramificaciones al explorar el 1er pasillo
+
+    pas1er_nota,
+    pas1er_no_nota,
+    pas1er_correr,
+
+    //
+
     salir,
 };
 
@@ -510,6 +518,70 @@ bool sit2_1(){
         }));
         if (estado_actual == estadosit2_1::salir) return false;
     }
+
+    /* ****************************************************************************************** 
+    ramificaciones de explorar 1er pasillo *********************************XD*************/
+    
+    if (estado_actual == estadosit2_1::explor_1erpasillo) {
+        std::vector<std::string> opcines = {
+            "tomar la nota",
+            "no tomar la nota",
+            "correr por instinto",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("Recorres el 1er pasillo en tu camino tu instinto persive peligro cerca un reto despues ve una hoja gabarateada en el piso, que vas hacer? "),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::pas1er_nota;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_1::pas1er_no_nota;
+            } else if (seleccion == 2) {
+                estado_actual = estadosit2_1::pas1er_correr;
+            } 
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /**********************************************************************************************************************
+     ramificaciones de muerte al explorar el 1er pasillo************************************************************************************************************************************* */
+
+      //al no tomar la nota
+    if(estado_actual == estadosit2_1::pas1er_no_nota) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("decides ignorar la nota pero platon dijo que la ignorancia es el peor de los males y entonses justo despues de dar un paso pisas una trampa de puas camuflada y mueres.(y todo por tu ignorancia)"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+    
+    // al correr por intinto
+    if(estado_actual == estadosit2_1::pas1er_correr) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("simplemente corres libre por el pasillo si siquiera pensar en la nota huyendo de un pocible peligro, solo que ese peligro esta en una trampa de puas que no viste la pisas y mueres.(animalia de monte, como vas a correr por sitio peligroso)"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+
+    /************************************************************************************************************************************
+    */
+
 
 
  return false;

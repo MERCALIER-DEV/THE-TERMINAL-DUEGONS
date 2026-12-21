@@ -21,7 +21,6 @@ int main(){
         if(jugar_nivel1())
         {
             menu_victoria_1();
-
         }else
         {
             return 0;
