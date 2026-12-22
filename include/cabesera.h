@@ -16,13 +16,14 @@ using namespace ftxui;
 
  inline auto cabesera2 = hbox({
         text("Version: " + num_vercion) | flex,
-        text("THE TERMINAL DUEGONS") | flex | color(Color::White),
-        text("nivel 2: Corredores") | flex,  
+        text("THE TERMINAL DUEGONS") | flex | color(Color::Cyan),
+        text("nivel 2: ") | flex,
+        text("Corredores") | flex | color(Color::Orange1),
     })  |border;
 
  inline auto cabesera3 = hbox({
         text("Version: " + num_vercion) | flex,
-        text("THE TERMINAL DUEGONS") | flex | color(Color::White),
+        text("THE TERMINAL DUEGONS") | flex | color(Color::Cyan),
         text("nivel 3: Profundidades") | flex,  
     })  |border;
 
@@ -36,4 +37,16 @@ inline auto cabesera5 = hbox({
         text("Version: " + num_vercion) | flex,
         text("THE TERMINAL DUEGONS") | flex | color(Color::White),
         text("nivel 5: Trono Terminal") | flex,  
+    })  |border;
+
+inline auto cabesera_menu_principal = hbox({
+        text("Version: " + num_vercion) | flex,
+        text("THE TERMINAL DUEGONS") | flex | color(Color::White),
+        text("Menu pricipal") | flex,  
+    })  |border;
+
+inline auto cabesera_menu_GameOver = hbox({
+        text("Version: " + num_vercion) | flex,
+        text("THE TERMINAL DUEGONS") | flex | color(Color::White),
+        text("HAS MUERTO") | flex,  
     })  |border;

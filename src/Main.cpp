@@ -4,6 +4,8 @@
 #include "nivel4.h"
 #include "nivel5.h"
 #include "menu_victoria.h"
+#include "menu_principal.h"
+#include "menu_GameOver.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -17,13 +19,26 @@ int main(){
     bool juego_activo = true;
 
     while (juego_activo){
-
+        menu:
+        if(menu_principal())return 0;
+        
+        volver:
+        int seleccion_g = 0;
+        
         if(jugar_nivel1())
         {
-            menu_victoria_1();
+           //menu_victoria_1();
+           
+           /*
+           Nota: menu victoria esta comentado solo para testeo de rapido del desarrollo
+           decomentar para incluirlo en el flujo del juego
+           */
         }else
         {
-            return 0;
+           seleccion_g = menu_GameOver();
+            if(seleccion_g == 1) goto menu;
+            if(seleccion_g == 2) goto volver;
+     
         }
     
 
@@ -32,7 +47,10 @@ int main(){
 
         }else
         {
-            return 0;
+           seleccion_g = menu_GameOver();
+            if(seleccion_g == 1) goto menu;
+            if(seleccion_g == 2) goto volver;
+        
         }
     }
 /*
@@ -69,3 +87,4 @@ int main(){
     
     return 0;
 }
+

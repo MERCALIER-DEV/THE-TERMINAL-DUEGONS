@@ -22,6 +22,8 @@ add_executable(THE_TERMINAL_DUEGONS
     ${FUENTES_NIVEL}
     include/cajas_dialogo.h
     include/menu_victoria.h
+    include/menu_principal.h
+    include/menu_GameOver.h
 )
 
 # 3. Detectar e incluir automáticamente TODAS las subcarpetas que tengan archivos .h

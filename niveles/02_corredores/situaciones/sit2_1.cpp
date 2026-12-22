@@ -357,7 +357,7 @@ bool sit2_1(){
                 estado_actual = estadosit2_1::explor_puerta;
             } else if (seleccion == 1) {
                 estado_actual = estadosit2_1::explor_2dopasillo;
-            } else if (seleccion == 1) {
+            } else if (seleccion == 2) {
                 estado_actual = estadosit2_1::explor_1erpasillo;
             } 
             screen.ExitLoopClosure()();
@@ -372,7 +372,7 @@ bool sit2_1(){
         int seleccion = 0;
 
         screen.Loop(crear_dialogo(opcines, seleccion, {
-            paragraph("decides explorar la puerta de una ves sin tomar nada del guardia, detras de puerta hay un largo pasillo que recorres, derrepente caes en una trampa de puas de la cual no puedes salir, en tu agonia en la trampa ven un ente flotando parece un fantasma pero muy oscuro que te dice: ESTARAS ATRAPADO POR SIEMPRE AQUI, NO VAS A PODER SALIR DE AQUI NO IMPORTA LO QUE HAGAS. y mueres"),
+            paragraph("decides explorar la puerta de una ves sin tomar nada del guardia, detras de puerta hay un largo pasillo que recorres, derrepente caes en una trampa de puas de la cual no puedes salir, en tu agonia en la trampa ven un ente flotando parece un fantasma pero muy oscuro que te dice: ESTARAS ATRAPADO POR SIEMPRE AQUI, NO VAS A PODER SALIR DE AQUI, NO IMPORTA LO QUE HAGAS. y mueres"),
         }, [&] {
             if (seleccion == 0) {
                 estado_actual = estadosit2_1::salir;
@@ -563,13 +563,13 @@ bool sit2_1(){
         if (estado_actual == estadosit2_1::salir) return false;
     }
     
-    // al correr por intinto
+    // al correr por instinto
     if(estado_actual == estadosit2_1::pas1er_correr) {
         std::vector<std::string> opcines = {"Salir"};
         int seleccion = 0;
 
         screen.Loop(crear_dialogo(opcines, seleccion, {
-            paragraph("simplemente corres libre por el pasillo si siquiera pensar en la nota huyendo de un pocible peligro, solo que ese peligro esta en una trampa de puas que no viste la pisas y mueres.(animalia de monte, como vas a correr por sitio peligroso)"),
+            paragraph("simplemente corres libre por el pasillo sin siquiera pensar en la nota huyendo de un pocible peligro, solo que ese peligro esta en una trampa de puas que no viste la pisas y mueres.(animalia de monte, como vas a correr por un sitio peligroso)"),
         }, [&] {
             if (seleccion == 0) {
                 estado_actual = estadosit2_1::salir;
@@ -580,9 +580,38 @@ bool sit2_1(){
     }
 
     /************************************************************************************************************************************
-    */
+    Ramificaciones al tomar la nota*/
 
+    if (estado_actual == estadosit2_1::pas1er_nota) {
+        std::vector<std::string> opcines = {
+            "1.",
+            "2.",
+            "3.",
+            "4.",
+            "5.",
+        };
+        int seleccion = 0;
 
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("Tomas la nota del piso se ve que fue gabareateada rapidamente y es antigua por la condicion en la que esta el papel, esto es lo que logras leer de la nota:Entrada 2 de vitacaora de viaje: Explorando el antiguo edificio se dice que ha desaparecido mucha gente por eso el rey nos encomendo esta mision para... sin embargo este sitio es un autentico laberinto y esta lleno de peligro hay que ser precavidos, mucha gente dice que es solo un sitio maldito pero... y bueno a tener cuidado por estos lados, fin de entrada. por parte de: EQUIPO ESPECIAL DE EXPLORACION DEL REY. tras leer la nota de percatas de una trampa de puas en le piso y la evades y decides seguir con tu camino, ves que el pasillo es muy largo pero hay otra 2 puerta, un pasillo, que vas hacer"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::pas1er_nota;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_1::pas1er_no_nota;
+            } else if (seleccion == 2) {
+                estado_actual = estadosit2_1::pas1er_correr;
+            } else if (seleccion == 3) {
+                estado_actual = estadosit2_1::pas1er_correr;
+            } else if (seleccion == 4) {
+                estado_actual = estadosit2_1::pas1er_correr;
+            }
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* *********************************************************************************************
+    ramificaciones de  */
 
  return false;
 }
