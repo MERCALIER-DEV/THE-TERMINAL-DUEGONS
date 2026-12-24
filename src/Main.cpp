@@ -19,12 +19,12 @@ int main(){
     bool juego_activo = true;
 
     while (juego_activo){
+        
         menu:
         if(menu_principal())return 0;
-        
         volver:
-        int seleccion_g = 0;
         
+        // comentado para testeo del desarrollo descomentar para probar todo el flujo
         if(jugar_nivel1())
         {
            //menu_victoria_1();
@@ -33,12 +33,15 @@ int main(){
            Nota: menu victoria esta comentado solo para testeo de rapido del desarrollo
            decomentar para incluirlo en el flujo del juego
            */
+
         }else
         {
-           seleccion_g = menu_GameOver();
-            if(seleccion_g == 1) goto menu;
-            if(seleccion_g == 2) goto volver;
-     
+        /* 
+        if(menu_GameOver()) goto menu;
+        else goto volver;
+        */
+
+        // comentado para testeo del desarrollo descomentar para probar todo el flujo
         }
     
 
@@ -47,10 +50,11 @@ int main(){
 
         }else
         {
-           seleccion_g = menu_GameOver();
-            if(seleccion_g == 1) goto menu;
-            if(seleccion_g == 2) goto volver;
         
+        if(menu_GameOver()) goto menu;
+        else goto volver;
+        
+        // comentado para testeo del desarrollo descomentar para probar todo el flujo
         }
     }
 /*
@@ -59,15 +63,18 @@ int main(){
 
         }else
         {
-            return 0;
+        if(menu_GameOver()) goto menu;
+        else goto volver;
         }
 
         if(jugar_nivel4())
         {
-
+        
+        
         }else
         {
-            return 0;
+        if(menu_GameOver()) goto menu;
+        else goto volver;    
         }
 
         if(jugar_nivel5())
@@ -75,7 +82,8 @@ int main(){
 
         }else
         {
-            return 0;
+        if(menu_GameOver()) goto menu;
+        else goto volver;
         }
 
     */
