@@ -6,6 +6,7 @@
 #include "menu_victoria.h"
 #include "menu_principal.h"
 #include "menu_GameOver.h"
+#include "modo_prueba.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -17,52 +18,42 @@
 int main(){
    
     bool juego_activo = true;
+    bool  modo_prueba_activo = true;
 
     while (juego_activo){
+
+        while (modo_prueba_activo)
+        {
+         if(modo_prueba())return 0;
+        }
         
         menu:
         if(menu_principal())return 0;
         volver:
         
-        // comentado para testeo del desarrollo descomentar para probar todo el flujo
-        if(jugar_nivel1())
-        {
-           //menu_victoria_1();
-           
-           /*
-           Nota: menu victoria esta comentado solo para testeo de rapido del desarrollo
-           decomentar para incluirlo en el flujo del juego
-           */
+        if(jugar_nivel1()){
+           menu_victoria_1();
 
-        }else
-        {
-        /* 
+        }else{
+
         if(menu_GameOver()) goto menu;
         else goto volver;
-        */
-
-        // comentado para testeo del desarrollo descomentar para probar todo el flujo
         }
     
 
-        if(jugar_nivel2())
-        {
+        if(jugar_nivel2()){
 
-        }else
-        {
+        }else{
         
         if(menu_GameOver()) goto menu;
         else goto volver;
-        
-        // comentado para testeo del desarrollo descomentar para probar todo el flujo
-        }
-    }
-/*
+        } 
+
         if(jugar_nivel3())
         {
 
-        }else
-        {
+        }else{
+
         if(menu_GameOver()) goto menu;
         else goto volver;
         }
@@ -71,8 +62,8 @@ int main(){
         {
         
         
-        }else
-        {
+        }else{
+
         if(menu_GameOver()) goto menu;
         else goto volver;    
         }
@@ -80,19 +71,13 @@ int main(){
         if(jugar_nivel5())
         {
 
-        }else
-        {
+        }else{
+
         if(menu_GameOver()) goto menu;
         else goto volver;
         }
 
-    */
-
-    /* el resto de bucle while esta comentado 
-    debido a que solo se esta probando el primer
-    nivel y empesando el segundo se hira descomentando
-    a medida que se avanza en el desarrollo */
-    
+    }
     return 0;
 }
 

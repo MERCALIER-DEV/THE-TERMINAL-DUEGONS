@@ -6,8 +6,8 @@
 #include "sit1_5.h"
 
 bool jugar_nivel1(){
-      //return sit1_1() && sit1_2() && sit1_3() && sit1_4() && sit1_5();
-      return true;      
+      return sit1_1() && sit1_2() && sit1_3() && sit1_4() && sit1_5();
+      //return true;      
 }
 /* Comentar la linea 10 y descomentar la linea 11 para probar el flujo del juego 
 sin jugar los niveles, si se requiere probar 
