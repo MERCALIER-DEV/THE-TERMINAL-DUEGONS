@@ -21,26 +21,24 @@ int main(){
     bool  modo_prueba_activo = true;
 
     while (juego_activo){
-
+        
         while (modo_prueba_activo)
         {
          if(modo_prueba())return 0;
         }
-        
+
         menu:
         if(menu_principal())return 0;
         volver:
         
         if(jugar_nivel1()){
            menu_victoria_1();
-
         }else{
 
         if(menu_GameOver()) goto menu;
         else goto volver;
         }
     
-
         if(jugar_nivel2()){
 
         }else{

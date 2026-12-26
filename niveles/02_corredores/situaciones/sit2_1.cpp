@@ -69,7 +69,12 @@ enum class estadosit2_1{
     pas1er_no_nota,
     pas1er_correr,
 
-    //
+    //ramificaciones al explorar el primer pasillo
+
+    pas1er_n_ir_puerta1,
+    pas1er_n_ir_puerta2,
+    pas1er_n_ir_pass,
+    pas1er_n_ir_devol_pasillo,
 
     salir,
 };
@@ -584,11 +589,10 @@ bool sit2_1(){
 
     if (estado_actual == estadosit2_1::pas1er_nota) {
         std::vector<std::string> opcines = {
-            "1.",
-            "2.",
-            "3.",
-            "4.",
-            "5.",
+            "ir por la primera puerta",
+            "ir por la segunda puerta",
+            "ir por aquel pasillo",
+            "devolverte por este pasillo",
         };
         int seleccion = 0;
 
@@ -596,22 +600,86 @@ bool sit2_1(){
             paragraph("Tomas la nota del piso se ve que fue gabareateada rapidamente y es antigua por la condicion en la que esta el papel, esto es lo que logras leer de la nota:Entrada 2 de vitacaora de viaje: Explorando el antiguo edificio se dice que ha desaparecido mucha gente por eso el rey nos encomendo esta mision para... sin embargo este sitio es un autentico laberinto y esta lleno de peligro hay que ser precavidos, mucha gente dice que es solo un sitio maldito pero... y bueno a tener cuidado por estos lados, fin de entrada. por parte de: EQUIPO ESPECIAL DE EXPLORACION DEL REY. tras leer la nota de percatas de una trampa de puas en le piso y la evades y decides seguir con tu camino, ves que el pasillo es muy largo pero hay otra 2 puerta, un pasillo, que vas hacer"),
         }, [&] {
             if (seleccion == 0) {
-                estado_actual = estadosit2_1::pas1er_nota;
+                estado_actual = estadosit2_1::pas1er_n_ir_puerta1;
             } else if (seleccion == 1) {
-                estado_actual = estadosit2_1::pas1er_no_nota;
+                estado_actual = estadosit2_1::pas1er_n_ir_puerta2;
             } else if (seleccion == 2) {
-                estado_actual = estadosit2_1::pas1er_correr;
+                estado_actual = estadosit2_1::pas1er_n_ir_pass;
             } else if (seleccion == 3) {
-                estado_actual = estadosit2_1::pas1er_correr;
-            } else if (seleccion == 4) {
-                estado_actual = estadosit2_1::pas1er_correr;
+                estado_actual = estadosit2_1::pas1er_n_ir_devol_pasillo;
             }
             screen.ExitLoopClosure()();
         }));
     }
 
     /* *********************************************************************************************
-    ramificaciones de  */
+    ramificaciones de muerte al explorar el primer pasillo ***************************************** */
+
+    
+      //por la primera puerta
+    if(estado_actual == estadosit2_1::pas1er_n_ir_puerta1) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("Cruzas la primera puerta y ves que era falsa por que habia ladrillo detras la puerta pero al darte la vuelta sale algo misteriso de esa 'falsa' que te apunala por la espalda a traves de una parte que no cubre tu armadura y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+    
+      //por la segunda puerta
+    if(estado_actual == estadosit2_1::pas1er_n_ir_puerta2) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("abres la otra puerta y ves un vacio incomensurable como si detras de esa puerta no existiera adsulutamente nada, te quedas un rato viendo tal cosa pero, derrepente aparece algo por atras que te da una patada y te lanza a quel vacio y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+
+    
+      //por ir por el pasillo
+    if(estado_actual == estadosit2_1::pas1er_n_ir_pass) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atraviesas el otro pasillo, es un poco mas corto que el anterior en el solo hay unos cadaberes sin nada importante ni util, pero notas que los huesos de esos cadaveres estan desornados, lisos y algunos mordidos como si los lamieran y comieran, despues ves una gota de agua caer del techo miras ariiba y hay una critura extrania que abalansa sobre ti comiendote con su gran y malolienta boca y mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
+    
+    // al devolverte del pasillo
+    if(estado_actual == estadosit2_1::pas1er_n_ir_devol_pasillo) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("Te devuelves del pasillo largo pensado que no hay nada util alli o interesante, derrepente pisas una trampa de puas, mientras caes se te acuerdas de que eres olvidadiso y no recuerdas ver esta trampa y mueres."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_1::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_1::salir) return false;
+    }
 
  return false;
 }

@@ -19,7 +19,7 @@ auto crear_dialogo_pu = [](const std::vector<std::string>& opciones,
 
        return Renderer(menu, [caja, menu]() {
            return vbox({
-               cabesera_menu_principal,
+               cabesera_modo_pru,
                hbox({ menu->Render() | center | border, caja->texto_sit() }) | flex | border,
            });
        });
