@@ -328,7 +328,7 @@ bool sit2_1(){
     }
   
     //al ir por el segunodo pasillo
-    if (estado_actual == estadosit2_1::ir_2dopasillo) {
+    if (estado_actual == estadosit2_1::ir_explo_pasillo) {
         std::vector<std::string> opcines = {"Salir"};
         int seleccion = 0;
 

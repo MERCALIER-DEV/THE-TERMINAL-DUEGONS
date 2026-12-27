@@ -100,8 +100,8 @@ bool sit1_5(){
 
     if (estado_actual == estadosit1_5::atk_guardia) {
         std::vector<std::string> opcines = {
-            "defenderte del guardia",
             "realizar un contraataque",
+            "defenderte del guardia",
         };
         int seleccion = 0;
 
@@ -109,9 +109,9 @@ bool sit1_5(){
             paragraph("atacas al guardia y el se defiende de forma exelente pero notas que le costo algo de esfuerzo, el preciso instante al atacarlo sientes una fuerza que te que no sabias que tenias, el guardia te dirije para ataque, que vas hacer?") 
         }, [&] {
             if (seleccion == 0) {
-                estado_actual = estadosit1_5::def_guardia;
-            } else if (seleccion == 1) {
                 estado_actual = estadosit1_5::contr_guardia;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit1_5::def_guardia;
             }
             screen.ExitLoopClosure()();
         }));

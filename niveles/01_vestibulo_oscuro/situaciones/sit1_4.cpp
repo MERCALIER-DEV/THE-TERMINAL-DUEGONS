@@ -106,8 +106,8 @@ bool sit1_4(){
     inicio de la sit1_4 */
     if (estado_actual == estadosit1_4::vivo) {
         std::vector<std::string> opcines = {
-            "tomar el anillo",
             "continuar sin el anillo",
+            "tomar el anillo",
         };
         int seleccion = 0;
 
@@ -115,9 +115,9 @@ bool sit1_4(){
             paragraph("atraviesas la puerta izquierda, en ella hay un largo pasillo encuentras el cuerpo de otro aventurero esta tan viejo que solo quedan lo huesos el cadaver tiene un anillo no sabes para que pueda servir tal objeto, que vas hacer?"),
         }, [&] {
             if (seleccion == 0) {
-                estado_actual = estadosit1_4::vivo;
-            } else if (seleccion == 1) {
                 estado_actual = estadosit1_4::no_tomar_anillo;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit1_4::vivo;
             }
             screen.ExitLoopClosure()();
         }));
