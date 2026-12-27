@@ -681,5 +681,7 @@ bool sit2_1(){
         if (estado_actual == estadosit2_1::salir) return false;
     }
 
+    //fin de la sit2_1
+
  return false;
 }
