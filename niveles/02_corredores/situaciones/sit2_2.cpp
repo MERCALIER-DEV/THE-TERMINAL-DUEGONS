@@ -39,6 +39,16 @@ enum class estadosit2_2{
     explo_frente,
     explo_ocultar,
 
+    //Ramificaciones de 3er pasillo
+
+    pasillo3_puerta1,
+    pasillo3_puerta2,
+    pasillo3_puerta3,
+
+    // ramificaciones de pasillo 5
+
+    pasillo5_acercarse,
+
     salir,
 
 };
@@ -255,25 +265,113 @@ bool sit2_2(){
 
   if (estado_actual == estadosit2_2::pasillo_3ro) {
         std::vector<std::string> opcines = {
-            "1",
-            "2",
-            "3",
+            "ir por la puerta izquierda",
+            "ir por la puerta central",
+            "ir por la puerta de la derecha",
         };
         int seleccion = 0;
 
         screen.Loop(crear_dialogo(opcines, seleccion, {
-            paragraph("texto ramdom xd "),
+            paragraph("Vas por el 3er pasillo, y encuentras 3 puertas de madera no son muy elegantes, que vas a hacer? "),
         }, [&] {
             if (seleccion == 0) {
-                estado_actual = estadosit2_2::pasillo2_puerta;
+                estado_actual = estadosit2_2::pasillo3_puerta1;
             } else if (seleccion == 1) {
-                estado_actual = estadosit2_2::pasillo2_explorar;
+                estado_actual = estadosit2_2::pasillo3_puerta2;
             } else if (seleccion == 2) {
-                estado_actual = estadosit2_2::pasillo2_explorar;
+                estado_actual = estadosit2_2::pasillo3_puerta3;
             } 
              
             screen.ExitLoopClosure()();
         }));
+    }
+
+ /* ****************************************************************************************************************************
+ Ramificaciones de muerte del pasillo3**************************************************************************************************************************** */
+
+ //al ir por la puerta izquierda
+    if (estado_actual == estadosit2_2::pasillo3_puerta1){    
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atraviesas la puerta de la izquierda, la puerta cruje fuertemente, ves un poco de ojos flotando entre la oscoridad quedas horrorizado derrpenten ese mismos monstros de alli se te avalanzan repentinamente y mueres."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
+    }
+  
+    //al ir por la puerta central
+    if (estado_actual == estadosit2_2::pasillo3_puerta2) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atravisas la puerta central, la puerta no suena, dentro parece que solo habia una pequena sala fria, exlporas un poco y no hay nada que resulte de interes o utilidad pero a lo que piensas salir la puerta se cierra sola repentinamente te hacercas a abrirla pero no abre, derrepente el aire se pone denso y mas frio que antes, llacen fantasmas en esta habitacion, le tiene un gran miedo a los fantasmas siempre pensaste que eran falsos, pero tenias tanto miedo que mueres a causa de ello."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
+    }
+
+    //al ir por la puerta derecha
+    if (estado_actual == estadosit2_2::pasillo3_puerta3) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atraviesas la puerta derecha, esta puerta suena muy fuerte al abrirse derrepente ves un fantasma flotando con una hoz y lo que parece ser su rostro es blanco, es la mismisima parca, se voltea, te ve de arriba abajo y dice: Otra alma para mi. sin que su hoz toque tu cuerpo mueres"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
+    }
+
+    /* ***************************************************************************************************************
+    ramificaciones de pasillo 5 *********************************************************************************** */
+
+    if (estado_actual == estadosit2_2::pasillo_5to) {
+        std::vector<std::string> opcines = {
+            "Acercarse al origen del canto",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("Recorres el pasillo 5, ve que hay una puerta y la atraviesas, en el escuchas un dulse canto derrepente ves alucinaciones y tiene ganas de hacercarte al origen del canto, que vas hacer?"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::pasillo5_acercarse;
+            } 
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /* *********************************************************************************************************************************** 
+    ramificaciones de muerte del pasillo 5 *************************************************************************************** */
+
+    if (estado_actual == estadosit2_2::pasillo5_acercarse) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("Te acercas al origen del canto, ves que habia una sirena te parecio hermosa, pero cuando ya estas lo bastante cerca la misma te enviste y te come a pedasitos muriendo en el acto.")
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
     }
 
   return false;  
