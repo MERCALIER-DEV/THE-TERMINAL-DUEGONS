@@ -49,6 +49,28 @@ enum class estadosit2_2{
 
     pasillo5_acercarse,
 
+    // ramificaciones de pasillo 4
+
+    pasillo4_pass_izq,
+    pasillo4_pass_der,
+    pasillo4_puerta_cent,
+
+    //ramificaciones de pasillo der
+
+    pasillo_der_explo,
+    pasillo_der_puerta,
+    pasillo_der_pasillo,
+
+    //ramificaciones de pasillo izq
+
+    pasillo_izq_def,
+    pasillo_izq_atk,
+    pasillo_izq_huir,
+
+    //Ramificaciones de puerta del centro
+
+    puerta_levantar_vaso,
+
     salir,
 
 };
@@ -373,6 +395,216 @@ bool sit2_2(){
         }));
         if (estado_actual == estadosit2_2::salir) return false;
     }
+
+    /************************************************************************************************************************************
+    ramificaciones de pasillo 4 ********************************************************************************************************************************* */
+
+    if (estado_actual == estadosit2_2::pasillo_4to) {
+        std::vector<std::string> opcines = {
+            "recorrer el pasillo izq",
+            "atravesar la puerta",
+            "ir por el pasillo der",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atravieasa el pasillo 4, alli por su puesto, hay mas puertas y pasillo que explorar, que vas hacer"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::pasillo4_pass_izq;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_2::pasillo4_puerta_cent;
+            } else if (seleccion == 2) {
+                estado_actual = estadosit2_2::pasillo4_pass_der;
+            } 
+             
+            screen.ExitLoopClosure()();
+        }));
+    }
+    /*************************************************************************************************************************
+    ramificaciones de pasillo derecho *****************************************************************************************************************************/
+
+    if (estado_actual == estadosit2_2::pasillo4_pass_der) {
+        std::vector<std::string> opcines = {
+            "atravesar la puerta",
+            "explorar la sala",
+            "ir por el pasillo",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atraviesas el pasillo del pasillo 4 (eso no suena muy bien), alli te encuentra en una sala ni muy grande ni muy pequena con otras un pasillo y puerta pero al ver un poco la sala quisa alla mas cosas interesante, que vas hacer "),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::pasillo_der_puerta;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_2::pasillo_der_explo;
+            } else if (seleccion == 2) {
+                estado_actual = estadosit2_2::pasillo_der_pasillo;
+            } 
+             
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::pasillo_der_puerta) return true;
+    }
+
+    /*******************************************************************************************************************************
+    ramificaciones de muerte de pasillo derecho********************************************************************************************************************************** */
+
+    //al explorar
+    if (estado_actual == estadosit2_2::pasillo_der_explo){    
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("te propones a explorar la sala con emocion, solo que al dar un paso en falso pisas una trampa electrica y de paso habia agua cerca y mueres."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
+    }
+  
+    //al ir por pasillo
+    if (estado_actual == estadosit2_2::pasillo_der_pasillo) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atraviesas el pasillo lentamente pero emociando, pero derrepente oyes a tu espalda que un arco de tensa y depues tienes una flecha que atraviesa tu armadura y mueres "),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
+    }
+
+    /* ********************************************************************************************************************************
+    ramificaciones de pasillo izquierdo ********************************************************************************************* */
+
+    if (estado_actual == estadosit2_2::pasillo4_pass_izq) {
+        std::vector<std::string> opcines = {
+            "Defenderte de la criatura",
+            "atacar al troll",
+            "correr por tu vida",
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atraviesas el pasillo izquierdo, te lleva a una sala grande, pero en ella hay troll gigante mas o menos a tu vista dirias que esl doble o triple de tu altura, dudas vencerlo con tu anillo, que vas hacer"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::pasillo_izq_def;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_2::pasillo_izq_atk;
+            } else if (seleccion == 2) {
+                estado_actual = estadosit2_2::pasillo_izq_huir;
+            } 
+             
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /******************************************************************************************************************************
+    Ramificaciones de muerte pasillo izq  **********************************************************************************************************************/
+
+    
+    //al defenderte
+    if (estado_actual == estadosit2_2::pasillo_izq_def){    
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("pones tu espada delante del troll pero si recuerdas que F = M * A a este bicho tiene masa de sobra pero al terminar el calculo ya te aplasto con tu bate y mueres."),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
+    }
+  
+    //al atacar
+    if (estado_actual == estadosit2_2::pasillo_izq_atk) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("Tratas de atacar atacar al troll sientes la fuerza de tu anillo en tu brazo pero al atacar la espada solo hace un rasguno a la escala del troll a pesar de que fue una buena intencidad del golpe en el mismo troll de agarra como muneco y te arroja contra una pared y mueres")
+            }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
+    }
+
+    //al huir
+    if (estado_actual == estadosit2_2::pasillo_izq_huir) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("tratas de huir rapidamente pero el troll lanza su bate mientras corres y mueres")
+            }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
+    }
+
+    /************************************************************************************************************************************ 
+    ramificaciones de puerta centro *********************************************************************************************************************************/
+
+    if (estado_actual == estadosit2_2::pasillo4_puerta_cent) {
+        std::vector<std::string> opcines = {
+            "levantar el vaso 1",
+            "levantar el vaso 2",
+        
+        };
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("atraviesas la puerta que esta entre los 2 pasillo, en ella encuentras un mago el cual te dice: Si juegas comigo puedes ganar una fortuna solo debes de adivinar en cual de los 2 vasos va esta piedra. tu aceptas el juego el mago coloca la piedra dentro del vaso claramente y mueve los vasos, que vas hacer?"),
+        }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::puerta_levantar_vaso;
+            } else if (seleccion == 1) {
+                estado_actual = estadosit2_2::puerta_levantar_vaso;
+            }
+             
+            screen.ExitLoopClosure()();
+        }));
+    }
+
+    /************************************************************************************************************************************ 
+    Ramificaciones de muerte de puerta centro *********************************************************************************************************************************/
+
+    //al huir
+    if (estado_actual == estadosit2_2::puerta_levantar_vaso) {
+        std::vector<std::string> opcines = {"Salir"};
+        int seleccion = 0;
+
+        screen.Loop(crear_dialogo(opcines, seleccion, {
+            paragraph("Levantas el vaso escogido y ves que no habia nada alli, el mago dice en vos muy oscura que mala suerte, y te lanza un hechiso y mueres.")
+            }, [&] {
+            if (seleccion == 0) {
+                estado_actual = estadosit2_2::salir;
+            }
+            screen.ExitLoopClosure()();
+        }));
+        if (estado_actual == estadosit2_2::salir) return false;
+    }
+    
+
 
   return false;  
 }
