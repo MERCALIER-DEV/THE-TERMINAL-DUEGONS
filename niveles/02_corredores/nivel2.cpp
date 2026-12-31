@@ -6,5 +6,6 @@
 #include "sit2_5.h"
 
 bool jugar_nivel2(){
-    return sit2_1() && sit2_2();  
+    //return sit2_1() && sit2_2() && sit2_3();
+    return sit2_3;
 }

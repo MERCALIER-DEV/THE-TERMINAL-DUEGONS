@@ -594,7 +594,7 @@ bool sit2_2(){
         int seleccion = 0;
 
         screen.Loop(crear_dialogo(opcines, seleccion, {
-            paragraph("Levantas el vaso escogido y ves que no habia nada alli, el mago dice en vos muy oscura que mala suerte, y te lanza un hechiso y mueres.")
+            paragraph("Levantas el vaso escogido y ves que no habia nada alli, el mago dice en vos muy oscura: que mala suerte. Y te lanza un hechiso y mueres.")
             }, [&] {
             if (seleccion == 0) {
                 estado_actual = estadosit2_2::salir;
